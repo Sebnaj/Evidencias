@@ -1,0 +1,42 @@
+EVIDENCIAS ACADÉMICAS 1.2 — Apple Silicon (M1 y posteriores)
+Requiere macOS 12 Monterey o posterior.
+
+INSTALACIÓN:
+1. Descomprime el ZIP.
+2. Abre Instalar.command. Si macOS no permite abrir el script, abre Terminal,
+   escribe /bin/bash seguido de un espacio y arrastra Instalar.command a
+   Terminal; después pulsa Return.
+3. Si faltan las herramientas de desarrollo de Apple, ejecuta:
+   xcode-select --install
+   Cuando termine la instalación, vuelve a abrir Instalar.command.
+4. El instalador compila solo para arm64, verifica la firma local, instala en
+   ~/Applications/Evidencias.app y trata de abrir la aplicación. Si existía
+   una copia previa en ese destino, la conserva en una carpeta de respaldo.
+   No modifica los PDF ni cambia las preferencias de la app.
+5. Si falla, conserva el registro en ~/Library/Logs/Evidencias. La ruta se
+   muestra en Terminal. Si el proceso se inicia pero no aparece la ventana,
+   abre Finder > Ir > Ir a la carpeta e introduce ~/Applications.
+   También puedes ejecutar desde Terminal:
+   "$HOME/Applications/Evidencias.app/Contents/MacOS/Evidencias"
+
+OTRAS MAC M1 Y POSTERIORES (sin herramientas de desarrollo):
+Si la compilación termina, el instalador intenta crear en el Escritorio un ZIP
+portátil llamado Evidencias-1.2-AppleSilicon-*.zip. Este segundo ZIP sí contiene
+la aplicación compilada. Transfiérelo a otra Mac Apple Silicon, descomprímelo y
+copia Evidencias.app a Aplicaciones. No necesita Python, Homebrew, entornos
+virtuales ni Xcode para ejecutarse. No es compatible con Intel.
+La firma es local ad hoc, no Developer ID ni notarización de Apple. Si macOS
+bloquea una copia de confianza, revisa Configuración del Sistema > Privacidad
+y seguridad > Abrir igualmente, si está disponible. No desactives Gatekeeper.
+
+USO:
+Introduce materia, tipo T/E, número y tamaño del grupo. Para tres o más alumnos,
+selecciona A, M, B; para dos, elige AM, AB o MB; para uno, A, M o B.
+Selecciona los PDF y la carpeta de destino. Generar PDF une las páginas en
+orden A, M, B y crea el nombre automáticamente. Siguiente evidencia incrementa
+el número. No se alteran los originales. Todo se procesa localmente.
+PDFKit puede no conservar firmas digitales, marcadores o estructuras especiales.
+
+ESTADO DE PRUEBAS:
+El repositorio contiene código fuente e instalador, no un binario macOS.
+La compilación completa y la ejecución necesitan probarse en una Mac.
