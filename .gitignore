@@ -2,5 +2,6 @@
 *.app/
 .build/
 build/
+dist/
 *.log
 *.pdf

@@ -25,3 +25,7 @@ SwiftUI, AppKit y PDFKit. No se incluyen archivos ni datos de alumnos. El códig
 ## Herramienta independiente: organizar entregas
 
 `organizar_entregas.sh` copia y renombra los PDF de subcarpetas por alumno. Ejecuta `bash /ruta/a/organizar_entregas.sh` desde la carpeta que contiene las subcarpetas. No forma parte de la app ni del DMG. No subas entregas de alumnos al repositorio público.
+
+## DMG universal
+
+Consulta [Releases](https://github.com/Sebnaj/Evidencias/releases) para descargar el DMG una vez completada la compilación. Abre el DMG y arrastra Evidencias a Aplicaciones. No se necesita Xcode, Python ni Homebrew para ejecutar la aplicación precompilada. Firma ad hoc, sin notarización. Para compilar manualmente en macOS con las herramientas de Apple: `bash scripts/build-dmg.sh`. El resultado queda en `dist/`. El flujo de GitHub Actions publica el primer release de cada versión y conserva los builds posteriores como artefactos, sin sobrescribir releases existentes.

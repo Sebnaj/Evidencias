@@ -1,0 +1,56 @@
+name: Compilar DMG macOS
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - Evidencias.swift
+      - AppIcon.icns
+      - Info.plist
+      - scripts/build-dmg.sh
+      - .github/workflows/build-dmg.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: evidencias-dmg-main
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Compilar y verificar DMG universal
+        run: bash scripts/build-dmg.sh
+      - name: Guardar DMG y SHA-256
+        uses: actions/upload-artifact@v4
+        with:
+          name: Evidencias-macOS-Universal
+          path: dist/*
+          if-no-files-found: error
+      - name: Publicar release de la versión
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Info.plist)"
+          tag="v$version"
+          dmg="dist/Evidencias-$version-Universal.dmg"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "::notice::Ya existe $tag; no se sobrescribe. El nuevo DMG se conserva en Artifacts."
+            exit 0
+          fi
+          gh release create "$tag" "$dmg" "$dmg.sha256" \
+            --target "$GITHUB_SHA" \
+            --title "Evidencias académicas $version" \
+            --notes "DMG universal (Apple Silicon e Intel), macOS 12 o posterior. Arrastra Evidencias.app a Aplicaciones. Firma local ad hoc, sin notarización de Apple. No requiere Python, Homebrew ni Xcode para ejecutar la aplicación."
