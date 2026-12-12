@@ -29,3 +29,17 @@ SwiftUI, AppKit y PDFKit. No se incluyen archivos ni datos de alumnos. El códig
 ## DMG universal
 
 Consulta [Releases](https://github.com/Sebnaj/Evidencias/releases) para descargar el DMG una vez completada la compilación. Abre el DMG y arrastra Evidencias a Aplicaciones. No se necesita Xcode, Python ni Homebrew para ejecutar la aplicación precompilada. Firma ad hoc, sin notarización. Para compilar manualmente en macOS con las herramientas de Apple: `bash scripts/build-dmg.sh`. El resultado queda en `dist/`. El flujo de GitHub Actions publica el primer release de cada versión y conserva los builds posteriores como artefactos, sin sobrescribir releases existentes.
+
+
+## Organizador de entregas (aplicación independiente)
+
+Aplicación nativa para macOS 12 o posterior, Apple Silicon e Intel. Se encuentra en `Organizador/` y se distribuye con su propio DMG y etiqueta de release `organizador-v1.0`. La aplicación Evidencias original no cambia.
+
+1. Selecciona o arrastra la carpeta madre o el ZIP de las entregas.
+2. Indica Tarea/Examen, número y materia.
+3. Pulsa **Revisar archivos** y revisa los nombres de salida.
+4. Elige la carpeta de destino y pulsa **Organizar PDF**.
+
+Se copia cada PDF directamente dentro de la subcarpeta de un alumno, usando el segundo campo de nombres separados por " - ", o el nombre completo si no existe ese separador. Si hay varios PDF, se numeran en orden de nombre. Los archivos existentes se omiten. Los originales no cambian. Los ZIP se leen localmente sin extraer rutas del archivo; se admite una carpeta envolvente común en el ZIP. No se desciende recursivamente en subcarpetas de los alumnos. No se procesan archivos que no sean PDF. Los ZIP con nombres incompatibles pueden abrirse primero en Finder.
+
+Compilación local: `bash scripts/build-organizador-dmg.sh`. GitHub Actions crea el DMG universal y su SHA-256 en un release independiente. Firma ad hoc, sin notarización.

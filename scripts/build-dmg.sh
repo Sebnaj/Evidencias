@@ -24,7 +24,7 @@ done
 binary="$app/Contents/MacOS/Evidencias"
 xcrun lipo -create "$work/Evidencias-arm64" "$work/Evidencias-x86_64" -output "$binary"
 chmod +x "$binary"
-xcrun lipo -verify_arch arm64 x86_64 "$binary"
+xcrun lipo "$binary" -verify_arch arm64 x86_64
 file "$binary"
 codesign --force --sign - "$app"
 codesign --verify --strict --verbose=2 "$app"

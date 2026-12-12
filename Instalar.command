@@ -52,7 +52,7 @@ cp AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 echo 'Compilando exclusivamente para arm64 (M1/M2/M3 y posteriores)…'
 /usr/bin/xcrun --sdk macosx swiftc -swift-version 5 -parse-as-library -sdk "$SDK" -target arm64-apple-macos12.0 Evidencias.swift -o "$APP/Contents/MacOS/Evidencias" -framework SwiftUI -framework AppKit -framework PDFKit -framework UniformTypeIdentifiers
 chmod +x "$APP/Contents/MacOS/Evidencias"
-/usr/bin/xcrun lipo -verify_arch arm64 "$APP/Contents/MacOS/Evidencias"
+/usr/bin/xcrun lipo "$APP/Contents/MacOS/Evidencias" -verify_arch arm64
 /usr/bin/file "$APP/Contents/MacOS/Evidencias"
 echo 'Firmando y verificando la aplicación…'
 /usr/bin/codesign --force --sign - "$APP"
