@@ -1,0 +1,23 @@
+# Evidencias académicas
+
+Aplicación nativa para macOS que organiza tareas y exámenes en PDF mediante una nomenclatura uniforme, sin depender de Python ni de entornos virtuales.
+
+## Ejemplos
+
+| Evidencia | Nombre |
+| --- | --- |
+| Tarea 1 de AVT, alto/medio/bajo | `T1AVTAMB.pdf` |
+| Examen 2 de MC, alto/bajo | `E2MCAB.pdf` |
+| Tarea 1 de ED, alto | `T1EDA.pdf` |
+
+Los archivos se combinan en orden alto, medio y bajo. Los originales se conservan y los PDF se procesan localmente.
+
+## Instalación 1.2
+
+Apple Silicon (M1 o posterior), macOS 12 o posterior. Descarga el código desde **Code → Download ZIP**, descomprímelo y abre `Instalar.command` (o ejecuta `/bin/bash Instalar.command` desde esa carpeta). Si faltan las herramientas de Apple, ejecuta `xcode-select --install`.
+
+El instalador compila la app, la instala en `~/Applications/Evidencias.app` y genera un ZIP portátil en el Escritorio. Ese ZIP puede copiarse a otras Mac Apple Silicon sin Python, Homebrew ni Xcode. La firma es local (ad hoc), no está notarizada.
+
+## Tecnología
+
+SwiftUI, AppKit y PDFKit. No se incluyen archivos ni datos de alumnos. El código fuente y el instalador requieren verificación de compilación y ejecución en macOS. PDFKit puede no conservar firmas digitales, marcadores o estructuras especiales.
