@@ -21,3 +21,7 @@ El instalador compila la app, la instala en `~/Applications/Evidencias.app` y ge
 ## Tecnología
 
 SwiftUI, AppKit y PDFKit. No se incluyen archivos ni datos de alumnos. El código fuente y el instalador requieren verificación de compilación y ejecución en macOS. PDFKit puede no conservar firmas digitales, marcadores o estructuras especiales.
+
+## Herramienta independiente: organizar entregas
+
+`organizar_entregas.sh` copia y renombra los PDF de subcarpetas por alumno. Ejecuta `bash /ruta/a/organizar_entregas.sh` desde la carpeta que contiene las subcarpetas. No forma parte de la app ni del DMG. No subas entregas de alumnos al repositorio público.
